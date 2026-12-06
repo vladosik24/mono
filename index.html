@@ -118,7 +118,7 @@ async function join(c){c=(c||'').trim().toUpperCase();if(!c)return;try{const rf=
 function open(c){if(unsub)unsub();room=c;ls('lr',c);unsub=onValue(ref(db,'monoRooms/'+c),s=>{G=s.val();if(!G){toast('Кімнату закрито');return leave(true)}G.own=G.own||{};G.hs=G.hs||{};G.mg=G.mg||{};G.logs=G.logs||[];G.order=G.order||[];render()})}
 async function leave(gone){const c=room,g=G;if(unsub)unsub();unsub=null;room='';G=null;pm=null;ti=null;tdr=null;ls('lr','');render();if(gone||!g||g.status!='wait')return;
 if(g.host==uid)await set(ref(db,'monoRooms/'+c),null);else await runTransaction(ref(db,'monoRooms/'+c),x=>{if(!x)return;x.order=x.order.filter(i=>i!=uid);delete x.players[uid];return x})}
-const invite=()=>{const url='https://t.me/share/url?url='+encodeURIComponent(location.href.split('?')[0])+'&text='+encodeURIComponent('🎩 Приєднуйся до Монополії! Код кімнати: '+room);tg&&tg.openTelegramLink?tg.openTelegramLink(url):window.open(url)};
+const BOT_APP='';const invite=()=>{const url='https://t.me/share/url?url='+encodeURIComponent(BOT_APP?'https://t.me/'+BOT_APP+'?startapp='+room:location.origin+location.pathname+'?room='+room)+'&text='+encodeURIComponent('🎩 Приєднуйся до Монополії! Код кімнати: '+room);tg&&tg.openTelegramLink?tg.openTelegramLink(url):window.open(url)};
 // ===== відображення =====
 function render(){const play=G&&G.status!='wait';$('lob').style.display=play?'none':'block';$('nav').style.display=play?'none':'grid';$('gm').style.display=play?'block':'none';play?renderGame():renderLob();renderModal()}
 function renderLob(){$('meAv').innerHTML=avh({n:myName,ph:myPh});$('meAv').style.cssText=frs({fr:ls('fr')});$('meN').textContent=myName;{const xp=(+ls('g')||0)*100+(+ls('w')||0)*300;$('meU').textContent=(tu&&tu.username?'@'+tu.username+' · ':'')+'Рівень '+(Math.floor(xp/1000)+1);$('xpi').style.width=(xp%1000)/10+'%'}$('wins').textContent='💎 '+gm();
@@ -204,7 +204,7 @@ const quickInvite=async()=>{await create();tab(0);invite()};
 Object.assign(window,{quickInvite,buyItem,equip,openTrade,cancelDraft,tgl,adj,sendTrade,answer,cancelTrade,bid,tinfo,tileOp,roll,buy,pass,endT,jailPay,credit,repay,surr,say,startG,create,join,leave,invite,prof,tab});
 $('ci').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();say()}};
 onAuthStateChanged(auth,u=>{if(!u)return;uid=u.uid;onValue(query(ref(db,'monoRooms'),limitToLast(30)),s=>{ROOMS=Object.values(s.val()||{}).filter(r=>r&&r.status=='wait'&&r.order&&r.order.length<5&&r.players&&(!r.players[uid])).sort((a,b)=>b.ts-a.ts).slice(0,12);if(!G){const v=($('mode')||{}).value;renderLob();if(v&&$('mode'))$('mode').value=v}},()=>{$('rooms').textContent='Немає доступу до monoRooms — дозволь читання в правилах Firebase'});
-const q=new URLSearchParams(location.search).get('room')||ls('lr');if(q)join(q)});
+const q=new URLSearchParams(location.search).get('room')||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||ls('lr');if(q)join(q)});
 signInAnonymously(auth).catch(e=>toast('Увімкни Anonymous Auth: '+e.code));
 renderLob();
 </script></body></html>
