@@ -18,21 +18,26 @@ input{background:#0a1530;border:1px solid var(--ln);border-radius:12px;color:#ff
 #nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#08122a;border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 #nav b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:20px;color:var(--mut)}#nav b small{font-size:12px}#nav b.on{background:#142450;color:#fff;border:1px solid #2f6fe0}
 #gm{display:none;max-width:480px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 6px 14px}
-#top{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.pl{display:flex;gap:6px;align-items:center;padding:6px;border:2px solid var(--c);border-radius:12px;background:var(--pn);min-width:0}.pl.on{box-shadow:0 0 12px var(--c)}.pl.dead{opacity:.4}
-.pl .av{width:34px;height:34px;font-size:14px}.pl>div:last-child{min-width:0;font-size:11px}.pl b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl span{color:var(--gn);font-weight:800;font-size:12px}
-#bd{display:grid;grid-template:1.3fr repeat(9,1fr) 1.3fr/1.5fr repeat(9,1fr) 1.5fr;gap:2px;padding:3px;aspect-ratio:1/1.3;border:1px dashed var(--ln);border-radius:12px}
-.t{position:relative;background:#fff;border-radius:4px;overflow:hidden;color:#111;border:2px solid transparent;min-width:0;min-height:0}
-.t .em{position:absolute;inset:0 0 10px;display:grid;place-items:center;font-size:clamp(11px,3.6vw,18px)}
-.t>img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 10px);object-fit:contain;background:#fff}
-.t .pr{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--g,#556);color:#fff;font-size:clamp(5px,1.8vw,8px);font-weight:800;text-align:center;line-height:10px;white-space:nowrap;overflow:hidden}
-.tk{position:absolute;top:0;right:0;display:flex;flex-wrap:wrap;gap:1px;z-index:3}.tk s{width:clamp(11px,3.5vw,16px);height:clamp(11px,3.5vw,16px);border-radius:50%;border:2px solid var(--c);background:#16264a;overflow:hidden;font-size:8px;display:grid;place-items:center;text-decoration:none;color:#fff}.tk s img{width:100%;height:100%;object-fit:cover}
-#mid{grid-area:2/2/11/11;margin:3px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:0}
-#mid h3{margin:0;font-size:15px}#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--ln);padding-top:5px;min-height:0}
-.ev{font-size:12px;line-height:1.3;border-left:3px solid var(--c);padding-left:6px}.ev b{color:var(--c)}
-#mid .row{margin:0}#mid .row input{padding:7px 9px;font-size:12px}#mid .row button{padding:7px 12px}
-#sc{background:#0a1530;border:1px solid var(--ln);border-radius:12px;padding:8px 10px}#sc b{font-size:16px;display:block}#sc small{color:var(--mut)}
-#acts{display:flex;gap:8px;margin-top:10px}#acts button{flex:1;padding:14px 8px;font-size:15px}
+#top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pl{display:flex;gap:8px;align-items:center;padding:9px 8px;border:2px solid var(--c);border-radius:16px;background:#0e1a36;min-width:0}.pl.on{background:#12234a;box-shadow:0 0 14px var(--c)}.pl.dead{opacity:.4}
+.pl .av{width:42px;height:42px;font-size:17px}.pl>div:last-child{min-width:0}.pl b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl>div:last-child span{display:block;color:var(--gn);font-weight:800;font-size:15px;margin-top:2px;white-space:nowrap}
+#bd{display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);gap:3px;padding:20px 22px;aspect-ratio:1/1.42;border:1px dashed var(--ln);border-radius:18px}
+.t{position:relative;min-width:0;min-height:0}
+.in{position:absolute;inset:0;background:#fff;border:2px solid #3a4a78;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;gap:1px}
+.t[style*="--oc"] .in{border:3px solid var(--oc)}
+.em{font-size:clamp(13px,4.6vw,24px);line-height:1}.q{font:900 clamp(18px,7vw,36px)/1 system-ui;color:#1fb04a;text-shadow:0 1px 0 #0a3a1a}.nm{font-size:clamp(4px,1.6vw,7px);font-weight:800;text-align:center;line-height:1;padding:0 1px;max-width:100%;overflow:hidden}
+.in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;background:#fff}
+.hs{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:8px;color:#e69500;background:#fffc;line-height:1.1;z-index:2}
+.pr{position:absolute;background:var(--g);color:#fff;font-weight:800;font-size:clamp(7px,2.1vw,11px);padding:1px 5px;border-radius:4px;white-space:nowrap;z-index:2;line-height:1.35}
+.pr.top{top:-9px;left:50%;transform:translate(-50%,-50%)}.pr.bot{bottom:-9px;left:50%;transform:translate(-50%,50%)}.pr.lf{left:-9px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}.pr.rt{right:-9px;top:50%;transform:translate(50%,-50%) rotate(90deg)}
+.tk{position:absolute;top:-4px;left:-4px;display:flex;flex-wrap:wrap;gap:1px;z-index:4;max-width:160%}.tk s{width:clamp(14px,4.4vw,20px);height:clamp(14px,4.4vw,20px);border-radius:50%;border:2px solid var(--c);background:#16264a;overflow:hidden;font-size:9px;display:grid;place-items:center;text-decoration:none;color:#fff;box-shadow:0 1px 4px #0008}.tk s img{width:100%;height:100%;object-fit:cover}
+#mid{grid-area:2/2/11/11;margin:5px;background:#0b1430;border:1px solid var(--ln);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0;outline:2px dashed #1c2c52;outline-offset:3px}
+#mid h3{margin:0;font-size:19px;padding-bottom:8px;border-bottom:1px solid var(--ln)}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:5px;min-height:0}
+.ev{font-size:13px;line-height:1.3;border-left:3px solid var(--c);padding-left:7px}.ev b{color:var(--c)}
+#mid .row{margin:0;gap:6px}#mid .row input{padding:9px 11px;font-size:13px;border-radius:14px}#mid .row button{padding:9px 13px;border-radius:14px}
+#sc{background:#0a1530;border:2px solid var(--ln);border-radius:18px;padding:10px 12px}#sc b{font-size:19px;display:block}#sc small{color:var(--mut);font-size:13px}
+#acts{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;margin-top:10px;z-index:6}#acts button{flex:1;padding:14px 8px;font-size:15px}
 #md{position:fixed;inset:0;background:rgba(2,6,18,.8);display:none;place-items:center;z-index:20;padding:14px}
 .box{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:linear-gradient(#142450,#0b1530);border:1px solid #2b3f7a;border-radius:24px;padding:16px}
 .mh{display:flex;gap:12px;align-items:center}.mh .x{margin-left:auto;border-radius:50%;width:36px;height:36px;padding:0;background:#0a1530}.mh small{color:var(--gd);letter-spacing:1px;font-weight:700;font-size:11px}.mh h2{margin:2px 0;font-size:22px}
@@ -46,7 +51,7 @@ input{background:#0a1530;border:1px solid var(--ln);border-radius:12px;color:#ff
 <div class="ban"><div class="hero"><img src="banner.jpg" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><div><h1>МОНОПОЛІЯ</h1><small>ОНЛАЙН УКРАЇНА</small>🎲🎩</div></div></div>
 <div id="ra"></div><div class="sec">Доступні кімнати</div><div id="rooms" class="mut">Завантаження…</div></div>
 <div id="nav"><b class="on" onclick="tab(0)">🎮<small>Ігри</small></b><b onclick="tab(1)">👥<small>Друзі</small></b><b onclick="tab(1)">🛍<small>Магазин</small></b><b onclick="tab(1)">🎒<small>Інвентар</small></b><b onclick="tab(1)">👤<small>Профіль</small></b></div>
-<div id="gm"><div id="top"></div><div id="bd"><div id="mid"><h3>Події гри</h3><div id="log"></div><div class="row"><input id="ci" maxlength="80" placeholder="Написати повідомлення…" autocomplete="off"><button onclick="say()">➤</button></div><div id="sc"></div></div></div><div id="acts"></div></div>
+<div id="gm"><div id="top"></div><div id="bd"><div id="mid"><h3>Події гри</h3><div id="log"></div><div class="row"><button class="n" onclick="say('😂')">😊</button><input id="ci" maxlength="80" placeholder="Написати повідомлення…" autocomplete="off"><button onclick="say()">➤</button></div><div id="sc"></div></div></div><div id="acts"></div></div>
 <div id="md" onclick="if(event.target==this)prof(null)"></div><div id="toast"></div>
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
@@ -101,7 +106,7 @@ const endT=()=>mutate(G=>{if(cur(G)!=uid||G.phase!='end')return false;nextTurn(G
 const credit=a=>mutate(G=>{const p=G.players[uid];if(cur(G)!=uid||G.status!='play'||p.debt>0)return false;p.m+=a;p.debt=Math.round(a*CR_RATE);p.dl=CR_TURNS;p.pay=Math.ceil(p.debt/CR_TURNS);L(G,p.n+' взяв кредит '+fm(a)+' на '+CR_TURNS+' ходів (повернути '+fm(p.debt)+')',uid)});
 const repay=()=>mutate(G=>{const p=G.players[uid];if(cur(G)!=uid||!(p.debt>0))return false;const x=Math.min(p.m,p.debt);p.m-=x;p.debt-=x;L(G,p.n+' повернув кредит '+fm(x),uid);if(p.debt<=0){p.debt=0;p.dl=0}});
 const surr=()=>{if(!confirm('Здатися?'))return;pm=null;mutate(G=>{if(cur(G)!=uid||G.status!='play')return false;bust(G,uid);nextTurn(G)})};
-const say=()=>{const i=$('ci'),v=i.value.trim().slice(0,80);if(!v||!G||!G.players[uid])return;i.value='';mutate(G=>{L(G,v,uid,1)})};
+const say=t=>{const i=$('ci'),v=(typeof t=='string'?t:i.value).trim().slice(0,80);if(!v||!G||!G.players[uid])return;if(typeof t!='string')i.value='';mutate(G=>{L(G,v,uid,1)})};
 const startG=()=>mutate(G=>{if(G.host!=uid||G.status!='wait'||G.order.length<2)return false;G.status='play';G.turn=0;G.phase='roll';G.tend=Date.now()+60000;G.order.forEach(id=>Object.assign(G.players[id],{m:md(G)[0],pos:0,jail:0,alive:true,debt:0,dl:0,pay:0}));L(G,'Гру розпочато! Капітал '+fm(md(G)[0]))});
 // ===== кімнати =====
 async function create(){const code='G'+Math.random().toString(36).slice(2,6).toUpperCase();try{await set(ref(db,'monoRooms/'+code),{code,host:uid,status:'wait',mode:($('mode')||{}).value||'classic',ts:Date.now(),players:{[uid]:{n:myName,ph:myPh}},order:[uid],own:{},logs:[{t:'Кімнату створено',p:'',c:0}]});open(code)}catch(e){toast('Не вдалося створити: '+e.message)}}
@@ -117,10 +122,11 @@ let h='';if(G){const host=G.host==uid,slots=[0,1,2,3,4].map(i=>{const id=G.order
 h=`<div class="sec" style="display:flex;align-items:center">Кімната ${esc(G.code)}<button class="r" style="margin-left:auto;padding:8px 12px" onclick="leave()">✕</button></div><div class="slots">${slots}</div>`+(host?`<button class="y" style="width:100%;padding:14px" onclick="startG()" ${G.order.length<2?'disabled':''}>Почати гру (${G.order.length}/5)</button>`:'<div class="wait">Очікуємо рішення власника</div>')}
 else h=`<select id="mode" style="width:100%;margin-top:16px;padding:12px;background:#0a1530;color:#fff;border:1px solid var(--ln);border-radius:12px;font:inherit"><option value="classic">🎩 Класичний · 15 000 ₴</option><option value="fast">⚡ Швидкий · 10 000, оренда ×1.5</option><option value="rich">💰 Багатій · 30 000 ₴</option><option value="hard">🔥 Хардкор · 8 000, оренда ×2</option></select><button class="y" style="width:100%;padding:16px;font-size:16px;margin-top:8px" onclick="create()">🎲 Створити кімнату</button><div class="row"><input id="rc" placeholder="Код кімнати" maxlength="8"><button onclick="join($('rc').value)">Увійти</button></div>`;
 $('ra').innerHTML=h;const rl=ROOMS.filter(r=>!G||r.code!=G.code);$('rooms').innerHTML=rl.map(r=>{const p=r.players[r.order[0]]||{n:'?'};return`<div class="rm"><div class="av" style="--c:#4aa8ff">${avh(p)}</div><div><b>${esc(p.n)}</b><small class="mut">${r.order.length}/5 гравців</small></div><button onclick="join('${esc(r.code)}')">Приєднатися</button></div>`}).join('')||'Кімнат поки немає — створи свою!'}
-function tile(i){const b=T[i],t=b[1],pr=typeof t=='number',[r,c]=i<=10?[1,1+i]:i<=20?[i-9,11]:i<=30?[11,31-i]:[41-i,1],o=G.own[i],oc=o&&G.players[o]?col(o):'transparent';
+function tile(i){const b=T[i],t=b[1],pr=typeof t=='number',[r,c]=i<=10?[1,1+i]:i<=20?[i-9,11]:i<=30?[11,31-i]:[41-i,1],o=G.own[i],oc=o&&G.players[o]?col(o):'',sd=i%10==0?'':i<10?'top':i<20?'rt':i<30?'bot':'lf';
 const tk=G.order.filter(id=>G.players[id].alive&&G.players[id].pos==i).map(id=>`<s style="--c:${col(id)}">${avh(G.players[id])}</s>`).join('');
 const lg=pr&&LG[b[0]]?`<img src="logos/${LG[b[0]]}.png" alt="" onerror="this.remove()">`:'';
-return`<div class="t${G.mg[i]?' mg':''}" onclick="tinfo(${i})" style="grid-area:${r}/${c};border-color:${oc}"><span class="em">${b[pr?3:2]}</span>${lg}<div class="pr" style="--g:${pr?GC[b[2]]:'#556'}">${pr?(o?(G.mg[i]?'🏦':rent(G,i)+'★'.repeat(G.hs[i]||0)):t):esc(b[0])}</div><div class="tk">${tk}</div></div>`}
+const ic=t=='c'?'<span class="q">?</span>':`<span class="em">${b[pr?3:2]}</span>`,hs=pr&&G.hs[i]?`<span class="hs">${'★'.repeat(G.hs[i])}</span>`:'';
+return`<div class="t${G.mg[i]?' mg':''}" onclick="tinfo(${i})" style="grid-area:${r}/${c};${oc?'--oc:'+oc:''}"><div class="in">${ic}${pr?`<span class="nm">${esc(b[0])}</span>`:''}${lg}${hs}</div>${pr?`<div class="pr ${sd}" style="--g:${GC[b[2]]}">${o?(G.mg[i]?'🏦':rent(G,i)):t}</div>`:''}<div class="tk">${tk}</div></div>`}
 function renderGame(){if(G.players[uid]&&counted!=room){counted=room;ls('g',(+ls('g')||0)+1)}const cu=cur(G),me=G.players[uid],mine=cu==uid&&G.status=='play'&&me&&me.alive,ph=G.phase;
 $('top').innerHTML=G.order.map(id=>{const p=G.players[id];return`<div class="pl${id==cu&&G.status=='play'?' on':''}${p.alive?'':' dead'}" style="--c:${col(id)}" onclick="prof('${id}')"><div class="av" style="--c:${col(id)}">${avh(p)}</div><div><b>${esc(p.n)}${p.debt>0?' 💳':''}</b><span>${p.alive?fm(p.m):'БАНКРУТ'}</span></div></div>`}).join('');
 const bd=$('bd');bd.querySelectorAll('.t').forEach(n=>n.remove());bd.insertAdjacentHTML('afterbegin',T.map((_,i)=>tile(i)).join(''));
