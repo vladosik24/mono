@@ -72,6 +72,41 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}*{font-weight:400!impor
 @keyframes drop{0%{transform:translateY(-300px) scale(.6);opacity:0}25%{opacity:1}55%{transform:translateY(0) scale(1.15)}72%{transform:translateY(-34px) scale(1)}88%{transform:translateY(0)}100%{transform:translateY(0)}}
 .cube{width:70px;height:70px;position:relative;transform-style:preserve-3d}
 .cf3{position:absolute;inset:0;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;box-shadow:inset 0 0 12px #0006;backface-visibility:hidden}.cf3 i{border-radius:50%}.cf3 i.p{background:var(--p);box-shadow:inset 0 -2px 3px #0005}
+
+/* ===== ЗОЛОТО + СИНІЙ: переливи ===== */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes rot{to{--a:360deg}}@keyframes flow{to{background-position:300% 0}}@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}@keyframes shine{0%{left:-60%}55%,100%{left:130%}}@keyframes tw{50%{opacity:.12}}@keyframes aur{50%{background-position:100% 60%}}
+body{background:radial-gradient(ellipse at 15% 0%,#12388055,transparent 55%),radial-gradient(ellipse at 95% 100%,#7a5a1a55,transparent 55%),#060d20;background-attachment:fixed}
+#lob{background:radial-gradient(ellipse at 20% 0%,#1d4aa066,transparent 55%),radial-gradient(ellipse at 90% 40%,#8a651f44,transparent 55%),radial-gradient(ellipse at 10% 90%,#1d4aa044,transparent 55%),#060d20;background-size:200% 200%;animation:aur 14s ease-in-out infinite}
+#lob::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,#ffd23f 0 1px,transparent 1.6px);background-size:97px 97px,61px 61px;background-position:12px 20px,40px 8px;opacity:.35;animation:tw 4s ease-in-out infinite}
+#lob>*{position:relative}
+.ban{border:2px solid transparent;background:linear-gradient(#0a1230,#0a1230) padding-box,conic-gradient(from var(--a),#ffd23f,#2f6fe0,#9ad0ff,#ffd23f,#e6a800,#2f6fe0,#ffd23f) border-box;animation:rot 5s linear infinite;box-shadow:0 8px 34px #2f6fe055,0 0 28px #ffb80033}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffe9a066 50%,transparent 65%);background-size:250% 100%;animation:sweep 4.5s linear infinite;pointer-events:none}
+.sec{background:linear-gradient(90deg,#ffd23f,#fff2a8,#6ab4ff,#ffd23f,#fff2a8,#6ab4ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 7s linear infinite}.sec button{-webkit-text-fill-color:#fff}.sec small{-webkit-text-fill-color:#8394b8}
+button{background:linear-gradient(135deg,#5ab4ff,#2f6fe0 50%,#6a3fe0);box-shadow:0 4px 14px #2f6fe055}
+button.y{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0a0,#ffd23f 35%,#e6a800 70%,#ffd23f);color:#201500;box-shadow:0 4px 16px #ffb80066}
+button.y::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite;pointer-events:none}
+button.n{background:linear-gradient(135deg,#2e4378,#1f2f5a);box-shadow:none}button.r{background:linear-gradient(135deg,#c2364f,#7a1d34);box-shadow:none}
+.rm{border:1px solid transparent;background:linear-gradient(#0e1a36,#0a1430) padding-box,linear-gradient(135deg,#8a6a1c,#2f6fe0,#8a6a1c) border-box}
+.pcard{border:2px solid transparent;background:linear-gradient(135deg,#142450,#0a1230) padding-box,conic-gradient(from var(--a),#ffd23f,#2f6fe0,#ffd23f,#2f6fe0,#ffd23f) border-box;animation:rot 6s linear infinite}
+#nav{background:linear-gradient(#0b1838,#050b1e);border-top:1px solid #8a6a1c;box-shadow:0 -6px 24px #2f6fe033}
+#nav b.on{background:linear-gradient(#16306a,#0b1a40);border:1px solid #d4af37;box-shadow:0 0 16px #ffd23f44;color:#ffe9a0}
+.box{border:1px solid transparent;background:linear-gradient(#142450,#0b1530) padding-box,linear-gradient(135deg,#ffd23f,#2f6fe0,#ffd23f) border-box;box-shadow:0 10px 40px #000c,0 0 30px #2f6fe033}
+.chip.on,.ch.on{background:linear-gradient(135deg,#ffd23f,#e6a800);color:#201500;border-color:#fff3b0}
+.mi{background:linear-gradient(135deg,#0f2f2a,#0f2250);border-color:#c9a22755}
+/* поле */
+#bd{position:relative;border:2px solid transparent;background:radial-gradient(ellipse at 50% 28%,#1a3a7a 0%,#0a1330 58%,#070d22 100%) padding-box,conic-gradient(from var(--a),#ffd23f,#2f6fe0,#9ad0ff,#ffd23f,#e6a800,#2f6fe0,#ffd23f) border-box;animation:rot 7s linear infinite;box-shadow:inset 0 0 70px #000b,0 12px 44px #0009,0 0 36px #2f6fe044}
+#bd::before{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(115deg,transparent 38%,#ffd23f26 50%,#6ab4ff26 56%,transparent 66%);background-size:300% 100%;animation:sweep 6s linear infinite;pointer-events:none;z-index:5}
+.in{background:linear-gradient(145deg,#fff 0%,#e6efff 55%,#fff1c4 100%);border:2px solid #cfae3f;box-shadow:0 0 0 1px #1d3a8a,0 3px 8px #000a,inset 0 1px 0 #fff}
+[data-i="0"] .in,[data-i="10"] .in,[data-i="20"] .in,[data-i="30"] .in{background:linear-gradient(145deg,#fff6c8,#f0c030 55%,#fff0a0);border-color:#fff3b0}
+.t[style*="--oc"] .in{background:linear-gradient(145deg,#fff 0%,color-mix(in srgb,var(--oc) 34%,#fff) 100%);border:3px solid var(--oc);box-shadow:0 0 12px var(--oc),0 3px 8px #000a}
+.pr{border:1px solid #fff5;text-shadow:0 1px 2px #0008}
+#mid{border:1px solid transparent;background:linear-gradient(160deg,#10224d,#0a1330) padding-box,conic-gradient(from var(--a),#6a5418,#2f6fe0,#ffd23f,#2f6fe0,#6a5418) border-box;animation:rot 8s linear infinite;box-shadow:inset 0 0 34px #0008,0 6px 26px #000a}
+#mid h3{background:linear-gradient(90deg,#ffd23f,#fff2a8,#6ab4ff,#ffd23f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 7s linear infinite}#mid h3 .hb{-webkit-text-fill-color:#e8eefc}
+.pl.on{background:linear-gradient(160deg,#1a3270,#0e1a40);box-shadow:0 0 22px var(--c),0 0 0 1px #ffd23f88}
+#sc{border:1px solid transparent;background:linear-gradient(#0a1530,#0a1530) padding-box,linear-gradient(135deg,#8a6a1c,#2f6fe0,#8a6a1c) border-box}
+#dz{background:radial-gradient(circle at 50% 50%,#2f6fe044,#02061299 70%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="lob"><div class="hd"><div class="av big" id="meAv"></div><div class="who"><b id="meN"></b><small class="mut" id="meU"></small><div class="xpb"><i id="xpi"></i></div></div><div class="chip" id="wins">🏆 0</div></div>
 <div id="p0"><div class="ban"><div class="hero"><img src="banner.jpg" alt="" draggable="false" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><div><h1>МОНОПОЛІЯ</h1><small>ОНЛАЙН УКРАЇНА</small>🎲🎩</div></div></div>
