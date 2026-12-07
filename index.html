@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060d20"><title>Монополія Україна</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060d20"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap&subset=cyrillic" rel="stylesheet"><title>Монополія Україна</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#060d20;--pn:#0e1a36;--ln:#22345f;--mut:#8394b8;--gd:#e6b800;--gn:#2ee67a}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#e8eefc;font:14px system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -107,10 +107,20 @@ button.n{background:linear-gradient(135deg,#2e4378,#1f2f5a);box-shadow:none}butt
 #sc{border:1px solid transparent;background:linear-gradient(#0a1530,#0a1530) padding-box,linear-gradient(135deg,#8a6a1c,#2f6fe0,#8a6a1c) border-box}
 #dz{background:radial-gradient(circle at 50% 50%,#2f6fe044,#02061299 70%)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.pr.lf,.pr.rt{writing-mode:vertical-rl;padding:4px 2px;font-size:clamp(7px,2vw,9px);line-height:1.2;max-height:100%;top:50%;bottom:auto}
+.pr.rt{left:100%;right:auto;margin-left:3px;transform:translateY(-50%)}
+.pr.lf{left:auto;right:100%;margin-right:3px;transform:translateY(-50%) rotate(180deg)}
+.tag{text-align:center;margin:20px 6px 8px;font-family:'Playfair Display',Georgia,serif}
+.tag .t1{font-style:italic;font-size:30px;line-height:1.2;background:linear-gradient(90deg,#ffd23f,#fff6c0,#6ab4ff,#ffd23f,#fff6c0,#6ab4ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 6s linear infinite,rise .9s ease-out both;filter:drop-shadow(0 2px 10px #ffb80044)}
+.tag .ln{height:1px;width:70%;margin:14px auto;background:linear-gradient(90deg,transparent,#d4af37,#6ab4ff,#d4af37,transparent);animation:rise 1.1s ease-out both}
+.tag .t2{font-size:17px;color:#eef3ff;letter-spacing:.5px;animation:rise 1.2s ease-out both}
+.tag .t3{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8fa6d8;margin-top:10px;animation:rise 1.4s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tag{margin:14px 6px 4px}.tag .t1{font-size:24px}
 </style></head><body>
 <div id="lob"><div class="hd"><div class="av big" id="meAv"></div><div class="who"><b id="meN"></b><small class="mut" id="meU"></small><div class="xpb"><i id="xpi"></i></div></div><div class="chip" id="wins">🏆 0</div></div>
 <div id="p0"><div class="ban"><div class="hero"><img src="banner.jpg" alt="" draggable="false" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><div><h1>МОНОПОЛІЯ</h1><small>ОНЛАЙН УКРАЇНА</small>🎲🎩</div></div></div>
-<div id="ra"></div><div class="sec">Доступні кімнати</div><div id="rooms" class="mut">Завантаження…</div></div><div id="px" style="display:none"></div></div>
+<div class="tag"><div class="t1">Збирай бренди. Будуй імперію.</div></div><div id="ra"></div><div class="sec">Доступні кімнати</div><div id="rooms" class="mut">Завантаження…</div></div><div id="px" style="display:none"></div></div>
 <div id="nav"><b class="on" onclick="tab(0)">🎮<small>Ігри</small></b><b onclick="tab(1)">👥<small>Друзі</small></b><b onclick="tab(2)">🛍<small>Магазин</small></b><b onclick="tab(3)">🎒<small>Інвентар</small></b><b onclick="tab(4)">👤<small>Профіль</small></b></div>
 <div id="gm"><div id="top"></div><div id="bd"><div id="mid"><h3>Події гри <span class="hb"><button class="ib" onclick="hpOpen()">❓</button><button class="ib" id="sndb" onclick="tgSnd()">🔊</button><button class="ib" onclick="stOpen()">📊</button></span></h3><div id="log"></div><div class="row"><button class="n" onclick="say('😂')">😊</button><input id="ci" maxlength="80" placeholder="Написати повідомлення…" autocomplete="off"><button onclick="say()">➤</button></div><div id="sc"></div></div></div><div id="acts"></div></div>
 <div id="dz"></div><div id="md" onclick="if(event.target==this)prof(null)"></div><div id="toast"></div>
