@@ -126,6 +126,16 @@ button.n{background:linear-gradient(135deg,#2e4378,#1f2f5a);box-shadow:none}butt
 #mid h3{animation:none;background:linear-gradient(90deg,#ffd23f,#fff2a8 45%,#6ab4ff);-webkit-background-clip:text;background-clip:text}
 .stkp{display:none;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#0a1530;border:1px solid var(--ln);border-radius:14px}.stkp i{display:block}.stkp svg{width:100%;height:auto;max-height:56px}.stk svg{width:76px;height:76px;display:block}#stkb svg{width:24px;height:24px;display:block}#stkb{padding:6px 12px}
 .stk img{width:84px;height:auto;display:block}.stkp img{width:100%;height:auto;max-height:60px;object-fit:contain;display:block}#stkb img{width:26px;height:26px;display:block;object-fit:contain}.stk img,.stkp img,#stkb img{pointer-events:none}
+/* ===== скіни, картки, кейс ===== */
+.rar{font-size:10px;letter-spacing:1px;font-weight:800!important;margin-bottom:4px;color:var(--rc)}
+.sk{border-color:color-mix(in srgb,var(--rc,#22345f) 60%,#0000)}
+.skg .sk.w{grid-column:span 3}
+.sk .pl{margin:0 auto 6px;text-align:left}
+.die i.p,.cf3 i.p{outline:1.5px solid #fff8}
+.cs{display:block;width:100%;text-align:center;border:2px solid #ffd23f;border-radius:20px;padding:16px;margin:10px 0;background:linear-gradient(135deg,#3a2a08,#0e1a40)}
+.cs b{font-size:20px;color:#ffd23f}
+.rv{animation:rvp .9s cubic-bezier(.2,1.4,.4,1)}@keyframes rvp{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.rv .die{margin:10px auto}
 </style></head><body>
 <div id="lob"><div class="hd"><div class="av big" id="meAv"></div><div class="who"><b id="meN"></b><small class="mut" id="meU"></small><div class="xpb"><i id="xpi"></i></div></div><div class="chip" id="wins">🏆 0</div></div>
 <div id="p0"><div class="ban"><div class="hero"><img src="banner.jpg" alt="" draggable="false" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><div><h1>МОНОПОЛІЯ</h1><small>ОНЛАЙН УКРАЇНА</small>🎲🎩</div></div></div>
@@ -189,8 +199,8 @@ const surr=()=>{if(!confirm('Здатися?'))return;pm=null;mutate(G=>{if(cur(
 const say=t=>{const i=$('ci'),v=(typeof t=='string'?t:i.value).trim().slice(0,80);if(!v||!G||!G.players[uid])return;if(typeof t!='string')i.value='';mutate(G=>{L(G,v,uid,1)})};
 const startG=()=>mutate(G=>{if(G.host!=uid||G.status!='wait'||G.order.length<2)return false;G.status='play';G.turn=0;G.phase='roll';G.tend=Date.now()+60000;G.order.forEach(id=>Object.assign(G.players[id],{m:md(G)[0],pos:0,jail:0,alive:true,debt:0,dl:0,pay:0}));L(G,'Гру розпочато! Капітал '+fm(md(G)[0]))});
 // ===== кімнати =====
-async function create(){const code='G'+Math.random().toString(36).slice(2,6).toUpperCase();try{await set(ref(db,'monoRooms/'+code),{code,host:uid,status:'wait',mode:($('mode')||{}).value||'classic',ts:Date.now(),players:{[uid]:{n:myName,ph:myPh,dk:ls('dk')||'classic',fr:ls('fr')||'none'}},order:[uid],own:{},logs:[{t:'Кімнату створено',p:'',c:0}]});open(code)}catch(e){toast('Не вдалося створити: '+e.message)}}
-async function join(c){c=(c||'').trim().toUpperCase();if(!c)return;try{const rf=ref(db,'monoRooms/'+c);await get(rf);const r=await runTransaction(rf,G=>{if(!G)return;G.logs=G.logs||[];if(G.players&&G.players[uid]){G.players[uid].ph=myPh||G.players[uid].ph||'';G.players[uid].dk=ls('dk')||'classic';G.players[uid].fr=ls('fr')||'none';return G}if(G.status!='wait'||G.order.length>=5)return;G.players[uid]={n:myName,ph:myPh,dk:ls('dk')||'classic',fr:ls('fr')||'none'};G.order.push(uid);L(G,myName+' приєднався');return G},{applyLocally:false});if(!r.committed)return toast('Кімнату не знайдено, заповнена або гра вже йде');open(c)}catch(e){toast('Помилка входу: '+e.message)}}
+async function create(){const code='G'+Math.random().toString(36).slice(2,6).toUpperCase();try{await set(ref(db,'monoRooms/'+code),{code,host:uid,status:'wait',mode:($('mode')||{}).value||'classic',ts:Date.now(),players:{[uid]:{n:myName,ph:myPh,dk:ls('dk')||'classic',fr:ls('fr')||'none',...PX()}},order:[uid],own:{},logs:[{t:'Кімнату створено',p:'',c:0}]});open(code)}catch(e){toast('Не вдалося створити: '+e.message)}}
+async function join(c){c=(c||'').trim().toUpperCase();if(!c)return;try{const rf=ref(db,'monoRooms/'+c);await get(rf);const r=await runTransaction(rf,G=>{if(!G)return;G.logs=G.logs||[];if(G.players&&G.players[uid]){G.players[uid].ph=myPh||G.players[uid].ph||'';G.players[uid].dk=ls('dk')||'classic';G.players[uid].fr=ls('fr')||'none';Object.assign(G.players[uid],PX());return G}if(G.status!='wait'||G.order.length>=5)return;G.players[uid]={n:myName,ph:myPh,dk:ls('dk')||'classic',fr:ls('fr')||'none',...PX()};G.order.push(uid);L(G,myName+' приєднався');return G},{applyLocally:false});if(!r.committed)return toast('Кімнату не знайдено, заповнена або гра вже йде');open(c)}catch(e){toast('Помилка входу: '+e.message)}}
 function open(c){if(unsub)unsub();room=c;vis={};stepping=false;lastI=null;lastRid=null;lastCur='';rcl=0;ls('lr',c);unsub=onValue(ref(db,'monoRooms/'+c),s=>{G=s.val();if(!G){toast('Кімнату закрито');return leave(true)}G.own=G.own||{};G.hs=G.hs||{};G.mg=G.mg||{};G.logs=G.logs||[];G.order=G.order||[];render()})}
 async function leave(gone){const c=room,g=G;if(unsub)unsub();unsub=null;room='';G=null;pm=null;ti=null;tdr=null;hpm=0;stm=0;rcl=0;lastI=null;lastRid=null;lastCur='';ls('lr','');render();if(gone||!g||g.status!='wait')return;
 if(g.host==uid)await set(ref(db,'monoRooms/'+c),null);else await runTransaction(ref(db,'monoRooms/'+c),x=>{if(!x)return;x.order=x.order.filter(i=>i!=uid);delete x.players[uid];return x})}
@@ -198,17 +208,17 @@ const BOT_APP='MonopolyUkraineBot';const invite=()=>{const url='https://t.me/sha
 // ===== відображення =====
 function render(){const play=G&&G.status!='wait';$('lob').style.display=play?'none':'block';$('nav').style.display=play?'none':'grid';$('gm').style.display=play?'block':'none';play?renderGame():renderLob();renderModal()}
 function renderLob(){$('meAv').innerHTML=avh({n:myName,ph:myPh});$('meAv').style.cssText=frs({fr:ls('fr')});$('meN').textContent=myName;{const xp=(+ls('g')||0)*100+(+ls('w')||0)*300;$('meU').textContent=(tu&&tu.username?'@'+tu.username+' · ':'')+'Рівень '+(Math.floor(xp/1000)+1);$('xpi').style.width=(xp%1000)/10+'%'}$('wins').textContent='💎 '+gm();
-let h='';if(G){const host=G.host==uid,slots=[0,1,2,3,4].map(i=>{const id=G.order[i],p=id&&G.players[id];return p?`<div class="sl"><div class="av big" style="--c:${PC[i]}">${avh(p)}</div><small>${id==uid?'Ви':esc(p.n)}</small></div>`:`<div class="sl" onclick="invite()"><div class="av big empty">+</div><small class="mut">Запросити</small></div>`}).join('');
+let h='';if(G){const host=G.host==uid,slots=[0,1,2,3,4].map(i=>{const id=G.order[i],p=id&&G.players[id];return p?`<div class="sl" onclick="lprof('${id}')"><div class="av big" style="--c:${PC[i]}">${avh(p)}</div><small>${id==uid?'Ви':esc(p.n)}</small></div>`:`<div class="sl" onclick="invite()"><div class="av big empty">+</div><small class="mut">Запросити</small></div>`}).join('');
 h=`<div class="sec" style="display:flex;align-items:center">Кімната ${esc(G.code)}<button class="r" style="margin-left:auto;padding:8px 12px" onclick="leave()">✕</button></div><div class="slots">${slots}</div>`+(host?`<button class="y" style="width:100%;padding:14px" onclick="startG()" ${G.order.length<2?'disabled':''}>Почати гру (${G.order.length}/5)</button>`:'<div class="wait">Очікуємо рішення власника</div>')}
 else h=`<select id="mode" style="width:100%;margin-top:16px;padding:12px;background:#0a1530;color:#fff;border:1px solid var(--ln);border-radius:12px;font:inherit"><option value="classic">🎩 Класичний · 15 000 ₴</option><option value="fast">⚡ Швидкий · 10 000, оренда ×1.5</option><option value="rich">💰 Багатій · 30 000 ₴</option><option value="hard">🔥 Хардкор · 8 000, оренда ×2</option></select><button class="y" style="width:100%;padding:16px;font-size:16px;margin-top:8px" onclick="create()">🎲 Створити кімнату</button><div class="row"><input id="rc" placeholder="Код кімнати" maxlength="8"><button onclick="join($('rc').value)">Увійти</button></div>`;
-$('ra').innerHTML=h;const rl=ROOMS.filter(r=>!G||r.code!=G.code);$('rooms').innerHTML=rl.map(r=>{const p=r.players[r.order[0]]||{n:'?'};return`<div class="rm"><div class="av" style="--c:#4aa8ff">${avh(p)}</div><div><b>${esc(p.n)}</b><small class="mut">${r.order.length}/5 гравців</small></div><button onclick="join('${esc(r.code)}')">Приєднатися</button></div>`}).join('')||'Кімнат поки немає — створи свою!'}
+$('ra').innerHTML=h;const rl=ROOMS.filter(r=>!G||r.code!=G.code);$('rooms').innerHTML=rl.map(r=>{const p=r.players[r.order[0]]||{n:'?'};return`<div class="rm"><div class="av" style="--c:#4aa8ff" onclick="rprof('${esc(r.code)}','${r.order[0]}')">${avh(p)}</div><div><b>${esc(p.n)}</b><small class="mut">${r.order.length}/5 гравців</small></div><button onclick="join('${esc(r.code)}')">Приєднатися</button></div>`}).join('')||'Кімнат поки немає — створи свою!'}
 function tile(i){const b=T[i],t=b[1],pr=typeof t=='number',[r,c]=i<=10?[1,1+i]:i<=20?[i-9,11]:i<=30?[11,31-i]:[41-i,1],o=G.own[i],oc=o&&G.players[o]?col(o):'',sd=i%10==0?'':i<10?'top':i<20?'rt':i<30?'bot':'lf';
 const tk=tokHtml(i);
 const lg=pr&&LG[b[0]]?`<img src="logos/${LG[b[0]]}.png" alt="" onerror="this.remove()">`:'';
 const ic=t=='c'?'<span class="q">?</span>':`<span class="em">${b[pr?3:2]}</span>`,hs=pr&&G.hs[i]?`<span class="hs">${'★'.repeat(G.hs[i])}</span>`:'';
 return`<div class="t${G.mg[i]?' mg':''}${G.status=='play'&&dpos(cur(G))==i?' cur':''}" data-i="${i}" onclick="tinfo(${i})" style="grid-area:${r}/${c};${oc?'--oc:'+oc:''}"><div class="in">${ic}${pr?`<span class="nm">${esc(b[0])}</span>`:''}${lg}${hs}</div>${pr?`<div class="pr ${sd}" style="--g:${GC[b[2]]}">${o?(G.mg[i]?'🏦':rent(G,i)):t}</div>`:''}<div class="tk">${tk}</div></div>`}
 function renderGame(){feedback();if(G.players[uid]&&counted!=room){counted=room;ls('g',(+ls('g')||0)+1);setGem(gm()+10);try{const nn=G.order.filter(i=>i!=uid).map(i=>G.players[i].n),old=JSON.parse(ls('rec')||'[]');ls('rec',JSON.stringify([...new Set([...nn,...old])].slice(0,10)))}catch(e){}}const cu=cur(G),me=G.players[uid],mine=cu==uid&&G.status=='play'&&me&&me.alive,ph=G.phase;
-$('top').innerHTML=G.order.map(id=>{const p=G.players[id];return`<div class="pl${id==cu&&G.status=='play'?' on':''}${p.alive?'':' dead'}" style="--c:${col(id)}" onclick="prof('${id}')"><div class="av" style="--c:${col(id)};${frs(p)}">${avh(p)}</div><div><b>${esc(p.n)}${p.debt>0?' 💳':''}</b><span>${p.alive?fm(p.m):'БАНКРУТ'}</span></div></div>`}).join('');
+$('top').innerHTML=G.order.map(id=>{const p=G.players[id];return`<div class="pl${id==cu&&G.status=='play'?' on':''}${p.alive?'':' dead'}" style="--c:${col(id)};${cfs(p)}" onclick="prof('${id}')"><div class="av" style="--c:${col(id)};${frs(p)}">${avh(p)}</div><div><b>${esc(p.n)}${p.debt>0?' 💳':''}</b><span>${p.alive?fm(p.m):'БАНКРУТ'}</span></div></div>`}).join('');
 const bd=$('bd');bd.querySelectorAll('.t').forEach(n=>n.remove());bd.insertAdjacentHTML('afterbegin',T.map((_,i)=>tile(i)).join(''));
 const lg=$('log');lg.innerHTML=G.logs.map(e=>{const p=G.players[e.p];return`<div class="ev" style="--c:${p?col(e.p):'#667'}">${e.c&&p?'<b>'+esc(p.n)+'</b> ':''}${e.s&&STK[e.s]?'<span class="stk">'+STK[e.s]+'</span>':esc(e.t)}</div>`}).join('');lg.scrollTop=lg.scrollHeight;
 const cp=G.players[cu];let sub=G.phase=='auc'&&G.auc?'🔨 Аукціон: '+T[G.auc.i][0]+' — '+(G.auc.lead?fm(G.auc.bid)+' ('+esc(G.players[G.auc.lead].n)+')':'старт від '+fm(G.auc.min)):G.status=='end'?'Гру завершено':mine?(ph=='roll'?(me.jail>0?'Ти у в’язниці — кидай на дубль або викупись':'Твій хід — кидай кубики'):ph=='buy'?'Купити «'+T[me.pos][0]+'»?':'Завершуй хід'):'Очікуйте завершення ходу.';
@@ -216,8 +226,8 @@ $('sc').innerHTML=`<b>${G.status=='end'?'🏆 '+esc((G.players[G.win]||{n:'—'}
 let a='';if(G.phase=='auc'&&G.auc){if(me&&me.alive&&G.auc.lead!=uid)a='<button class="y" onclick="bid(100)">+100</button><button class="y" onclick="bid(500)">+500</button><button class="y" onclick="bid(1000)">+1000</button>'}else if(mine){if(ph=='roll'){a+='<button class="y" onclick="roll()">🎲 Кинути кубики</button>';if(me.jail>0)a+=`<button class="n" onclick="jailPay()" ${me.m<FINE?'disabled':''}>🔓 Викуп ${FINE}</button>`}
 if(ph=='buy')a+=`<button class="y" onclick="buy()" ${me.m<T[me.pos][1]?'disabled':''}>🛒 Купити за ${fm(T[me.pos][1])}</button><button class="n" onclick="pass()">Пас</button>`;if(ph=='end')a+='<button class="y" onclick="endT()">⏭ Завершити хід</button>'}
 if(G.status=='end'){a='<button class="y" onclick="leave()">↩ У лобі</button>';if(G.win==uid&&winSaved!=room){winSaved=room;ls('w',(+ls('w')||0)+1);setGem(gm()+50)}}if(G.trade&&G.trade.from==uid)a+='<button class="n" onclick="cancelTrade()">🤝 Скасувати обмін</button>';$('acts').innerHTML=a;syncTk()}
-const prof=id=>{pm=id;renderModal()};
-function renderModal(){const m=$('md');if(G&&G.status!='wait'){if(hpm)return rulesM(m);if(stm)return statsM(m);if(G.status=='end'&&!rcl)return endM(m)}if(G&&G.status=='play'){if(tdr)return tradeM(m);if(G.trade&&G.trade.to==uid)return inM(m)}if(ti!=null&&G&&G.status!='wait')return tileM(m);if(!pm||!G||!G.players[pm]||G.status=='wait'){m.style.display='none';return}const p=G.players[pm],me=pm==uid,my=me&&cur(G)==uid&&G.status=='play'&&p.alive;
+const prof=id=>{if(!id){lp=null;csm=null}pm=id;renderModal()};
+function renderModal(){const m=$('md');if(csm)return caseM(m);if(lp)return lprofM(m);if(G&&G.status!='wait'){if(hpm)return rulesM(m);if(stm)return statsM(m);if(G.status=='end'&&!rcl)return endM(m)}if(G&&G.status=='play'){if(tdr)return tradeM(m);if(G.trade&&G.trade.to==uid)return inM(m)}if(ti!=null&&G&&G.status!='wait')return tileM(m);if(!pm||!G||!G.players[pm]||G.status=='wait'){m.style.display='none';return}const p=G.players[pm],me=pm==uid,my=me&&cur(G)==uid&&G.status=='play'&&p.alive;
 let cnt=0,val=0;for(let i=0;i<40;i++)if(G.own[i]===pm){cnt++;val+=T[i][1]}
 let h=`<div class="box"><div class="mh"><div class="av big" style="--c:${col(pm)};${frs(p)}">${avh(p)}</div><div><small>ПРОФІЛЬ ГРАВЦЯ</small><h2>${esc(p.n)}</h2><b class="gn">${fm(p.m)}</b></div><button class="x" onclick="prof(null)">✕</button></div>
 <div class="st3"><div>💎<b>${fm(p.m+val-(p.debt||0))}</b><small>АКТИВИ</small></div><div>🏠<b>${cnt}</b><small>ДІЛЯНОК</small></div><div>💰<b>${fm(val)}</b><small>ВАРТІСТЬ</small></div></div>`;
@@ -256,19 +266,62 @@ gv.forEach(i=>G.own[i]=B);ak.forEach(i=>G.own[i]=A);pa.m+=(t.ac||0)-(t.gc||0);pb
 const cancelTrade=()=>mutate(G=>{if(!G.trade||G.trade.from!=uid)return false;L(G,'Обмін скасовано');G.trade=null});
 const gm=()=>{const g=ls('gem');if(g===null||g===undefined){ls('gem','100');return 100}return +g||0},setGem=n=>ls('gem',String(Math.max(0,Math.round(n))));
 const inv=()=>{try{return JSON.parse(ls('inv')||'[]')}catch(e){return[]}},owned=id=>id=='d:classic'||id=='f:none'||inv().includes(id);
-const DK={classic:['Класика',0,'#fff','#111'],gold:['Золото',150,'linear-gradient(135deg,#ffe27a,#e0a800)','#3a2600'],neon:['Неон',200,'#0b1230','#38f2ff'],ruby:['Рубін',250,'linear-gradient(135deg,#ff7a7a,#a00020)','#fff'],emer:['Смарагд',250,'linear-gradient(135deg,#46f08c,#0e7a45)','#022'],ua:['Жовто-блакитні',300,'#ffd23f','#1f4fb8']};
+const RC={c:['ЗВИЧАЙНИЙ','#9fb3d9'],r:['РІДКІСНИЙ','#4aa8ff'],e:['ЕПІЧНИЙ','#b46bff'],l:['ЛЕГЕНДАРНИЙ','#ffb800']};
+const DK={classic:['Класика',0,'#fff','#111','c'],
+vysh:['Вишиванка',80,'repeating-linear-gradient(45deg,#c1121f 0 2px,#0000 2px 7px),repeating-linear-gradient(-45deg,#c1121f 0 2px,#0000 2px 7px),#fff6e6','#111','c'],
+sun:['Соняшник',80,'radial-gradient(circle,#7a4a10 0 22%,#0000 23%),repeating-conic-gradient(#ffd23f 0 15deg,#f2a900 15deg 30deg)','#2b1600','c'],
+amber:['Бурштин',100,'radial-gradient(circle at 30% 25%,#fff3b0,#f0a020 45%,#9a5a08)','#3a1d00','c'],
+carp:['Карпатська ніч',180,'radial-gradient(circle at 20% 20%,#fff 0 1px,#0000 2px),radial-gradient(circle at 70% 60%,#ffd23f 0 1px,#0000 2px),linear-gradient(160deg,#10306a,#050b22)','#ffd23f','r'],
+kal:['Калина',180,'radial-gradient(circle,#e4162c 0 3px,#0000 4px) 0 0/10px 10px,linear-gradient(135deg,#5a0a1a,#2a0510)','#fff','r'],
+pot:['Гончар',200,'radial-gradient(circle,#fff 0 2px,#0000 3px) 0 0/12px 12px,linear-gradient(135deg,#c2603a,#7a3217)','#fff4e0','r'],
+petr:['Петриківка',350,'radial-gradient(circle at 25% 30%,#ff4d6d 0 5px,#0000 6px),radial-gradient(circle at 70% 70%,#2ee67a 0 5px,#0000 6px),radial-gradient(circle at 75% 25%,#ffd23f 0 4px,#0000 5px),#0c0c18','#fff','e'],
+cyber:['Кіберкозак',400,'repeating-linear-gradient(0deg,#0ff3 0 1px,#0000 1px 6px),linear-gradient(135deg,#1a0540,#00203a)','#38f2ff','e'],
+kyiv:['Золотий Київ',700,'linear-gradient(135deg,#fff3b0,#e0a800 40%,#fff0a0 55%,#b87800)','#3a2600','l'],
+aur:['Сяйво',800,'linear-gradient(135deg,#00e0b0,#2f6fe0 45%,#b46bff 75%,#ffd23f)','#fff','l']};
 const FR={none:['Без рамки',0,''],gold:['Золото',100,'#ffd23f'],neon:['Неон',150,'#38f2ff'],fire:['Вогонь',200,'#ff6a00'],ua:['Тризуб',250,'#2f6fe0'],royal:['Діамант',300,'#b46bff']};
+const CF={
+lan:['Лан',60,'linear-gradient(90deg,#2f6fe0 0 50%,#ffd23f 50%) bottom/100% 4px no-repeat,linear-gradient(160deg,#13224a,#0b1531)','#ffd23f','c'],
+vy:['Вишиваний рядок',80,'repeating-linear-gradient(90deg,#c1121f 0 6px,#fff 6px 8px) top/100% 4px no-repeat,linear-gradient(160deg,#1a1020,#0b1531)','#c1121f','c'],
+kg:['Сад калини',160,'radial-gradient(circle at 90% 20%,#e4162c88 0 10px,#0000 11px),radial-gradient(circle at 80% 70%,#e4162c66 0 8px,#0000 9px),linear-gradient(160deg,#2a0a18,#0b1531)','#e4162c','r'],
+kp:['Карпати',180,'radial-gradient(ellipse at 50% 125%,#2e8a6a 0 40%,#0000 41%),linear-gradient(#0e2a5a,#0b1531)','#4ac8a0','r'],
+st:['Степ і захід',320,'linear-gradient(#ff9f1c55,#0000 70%),linear-gradient(160deg,#3a1a5a,#0b1531)','#ff9f1c','e'],
+nh:['Неон Хрещатик',350,'repeating-linear-gradient(90deg,#38f2ff22 0 1px,#0000 1px 8px),linear-gradient(135deg,#1a0540,#003a4a)','#38f2ff','e'],
+zb:['Золота Брама',700,'linear-gradient(110deg,#0000 40%,#ffe9a066 50%,#0000 60%),linear-gradient(135deg,#6a4a10,#1a1208 60%,#8a6a1c)','#ffd23f','l'],
+ps:['Полярне сяйво',800,'linear-gradient(120deg,#00e0b055,#2f6fe055 40%,#b46bff55 70%,#0000),linear-gradient(#050b22,#0b1531)','#7affd9','l']};
+const cfs=p=>{const f=CF[p&&p.cf];return f?`background:${f[2]};border-color:${f[3]};box-shadow:0 0 12px ${f[3]}88`:''};
+const PX=()=>({cf:ls('cf')||'',code:myCode,g:+ls('g')||0,w:+ls('w')||0,u:(tu&&tu.username)||''});
 const frs=p=>{const f=FR[p&&p.fr];return f&&f[2]?`box-shadow:0 0 0 2px ${f[2]},0 0 12px ${f[2]}`:''};
 const dpips=n=>{const P=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]][n];let h='';for(let i=1;i<=9;i++)h+='<i'+(P.includes(i)?' class="p"':'')+'></i>';return h};
 const die=(n,k,c)=>{const d=DK[k]||DK.classic;return`<span class="die ${c||''}" style="--b:${d[2]};--p:${d[3]}">${dpips(n)}</span>`},dice2=(d,k)=>die(d[0],k)+die(d[1],k);
-let tb=0;
+let tb=0,csm=null,lp=null;
 const tab=i=>{tb=i;document.querySelectorAll('#nav b').forEach((b,k)=>b.classList.toggle('on',k==i));$('p0').style.display=i?'none':'block';$('px').style.display=i?'block':'none';$('wins').textContent='💎 '+gm();if(i)renderTab()};
-function itemsUI(shop){const g=gm();let h=`<div class="sec" style="margin-top:6px">${shop?'Магазин':'Інвентар'} <small class="mut" style="float:right">💎 ${g}</small></div>`,n=0;h+='<div class="chs">'+[['d','Кубики'],['f','Рамки']].map(([k,t])=>`<span class="ch${cat==k?' on':''}" onclick="setCat('${k}')">${t}</span>`).join('')+'</div>';
-[['d','Кубики',DK,'dk','classic'],['f','Рамки аватарки',FR,'fr','none']].forEach(([t,title,M,key,def])=>{let c='';if(cat!='all'&&cat!=t)return;
-Object.keys(M).forEach(k=>{const id=t+':'+k,has=owned(id);if(shop==has)return;n++;const eq=(ls(key)||def)==k,pv=t=='d'?die(5,k,'lg'):`<div class="av big" style="--c:#4aa8ff;${frs({fr:k})}">${avh({n:myName,ph:myPh})}</div>`;
-c+=`<div class="sk${eq&&!shop?' on':''}">${pv}<small>${M[k][0]}</small>${shop?`<button class="y" onclick="buyItem('${id}',${M[k][1]})" ${g<M[k][1]?'disabled':''}>💎 ${M[k][1]}</button>`:`<button class="${eq?'n':'y'}" onclick="equip('${id}')">${eq?'Вибрано':'Обрати'}</button>`}</div>`});
-if(c)h+=`<div style="margin:12px 0 6px"><b>${title}</b></div><div class="skg">${c}</div>`});
-return h+(n?'':'<div class="wait">'+(shop?'Ти купив усе 🎉':'Порожньо')+'</div>')+'<div class="mi" style="margin-top:12px">Скін кубиків і рамка діють у нових кімнатах. Кристали: +10 за гру, +50 за перемогу.</div>'}
+const rb=r=>`<div class="rar" style="--rc:${RC[r][1]}">${RC[r][0]}</div>`;
+const prevC=(f,k)=>`<div class="pl" style="--c:${f[3]};${cfs({cf:k})}"><div class="av" style="--c:${f[3]}">${avh({n:myName,ph:myPh})}</div><div><b>${esc(myName)}</b><span>15 000 ₴</span></div></div>`;
+function itemsUI(shop){const g=gm();let h=`<div class="sec" style="margin-top:6px">${shop?'Магазин':'Інвентар'} <small class="mut" style="float:right">💎 ${g}</small></div>`,n=0;
+if(shop)h+=`<button class="cs" onclick="openCase()"><b>🎁 Кейс «Скарб»</b><br><small class="mut">Кубик або картка · шанс легендарного 3%</small><br>💎 100</button>`;
+h+='<div class="chs">'+[['d','Кубики'],['c','Картки'],['f','Рамки']].map(([k,t])=>`<span class="ch${cat==k?' on':''}" onclick="setCat('${k}')">${t}</span>`).join('')+'</div>';
+[['d','Кубики',DK,'dk','classic'],['c','Картки гравця',CF,'cf',''],['f','Рамки аватарки',FR,'fr','none']].forEach(([t,title,M,key,def])=>{let c='';if(cat!=t)return;
+Object.keys(M).forEach(k=>{const id=t+':'+k,has=owned(id);if(shop==has)return;n++;const eq=(ls(key)||def)==k,r=M[k][4]||'c',
+pv=t=='d'?die(5,k,'lg'):t=='c'?prevC(M[k],k):`<div class="av big" style="--c:#4aa8ff;${frs({fr:k})}">${avh({n:myName,ph:myPh})}</div>`;
+c+=`<div class="sk${t=='c'?' w':''}${eq&&!shop?' on':''}" style="--rc:${RC[r][1]}">${rb(r)}${pv}<small>${M[k][0]}</small>${shop?`<button class="y" onclick="buyItem('${id}',${M[k][1]})" ${g<M[k][1]?'disabled':''}>💎 ${M[k][1]}</button>`:`<button class="${eq?'n':'y'}" onclick="equip('${id}')">${eq?'Вибрано':'Обрати'}</button>`}</div>`});
+if(c)h+=`<div class="skg">${c}</div>`});
+return h+(n?'':'<div class="wait">'+(shop?'Ти купив усе 🎉':'Порожньо')+'</div>')+'<div class="mi" style="margin-top:12px">Кубик і картка діють у нових кімнатах. 💎 +10 за гру, +50 за перемогу.</div>'}
+const equip=id=>{const[t,k]=id.split(':');ls({d:'dk',c:'cf',f:'fr'}[t],k);toast('Вибрано');tab(tb)};
+const openCase=()=>{if(gm()<100)return toast('Потрібно 100 💎');setGem(gm()-100);let x=Math.random()*100,r='l';for(const[k,w]of[['c',60],['r',26],['e',11],['l',3]]){if(x<w){r=k;break}x-=w}
+const pool=[];[['d',DK],['c',CF]].forEach(([t,M])=>Object.keys(M).forEach(k=>{if(M[k][4]==r&&M[k][1]>0)pool.push([t,k,M[k]])}));
+const it=pool[Math.floor(Math.random()*pool.length)],id=it[0]+':'+it[1],dup=owned(id);
+if(dup)setGem(gm()+Math.round(it[2][1]*.4));else ls('inv',JSON.stringify([...inv(),id]));csm={t:it[0],k:it[1],f:it[2],r,dup};renderModal()};
+const closeCase=()=>{csm=null;renderModal();tab(tb)};
+function caseM(m){const c=csm;
+m.innerHTML=`<div class="box" style="text-align:center"><div class="rar" style="--rc:${RC[c.r][1]};font-size:13px">${RC[c.r][0]}</div><div class="rv">${c.t=='d'?die(6,c.k,'xl'):prevC(c.f,c.k)}</div><h2>${c.f[0]}</h2>${c.dup?'<div class="mi">Вже є — повернуто 💎 '+Math.round(c.f[1]*.4)+'</div>':''}<button class="y" style="width:100%" onclick="closeCase()">Забрати</button></div>`;m.style.display='grid'}
+const lprof=(id,src)=>{const p=(src||G).players[id];if(!p)return;lp={id,p};renderModal()};
+const rprof=(code,id)=>{const r=ROOMS.find(x=>x.code==code);if(r)lprof(id,r)};
+const addF=code=>addFriend(code).then(renderModal);
+function lprofM(m){const{id,p}=lp,me=id==uid,fr=!!FL[id],g=p.g||0,w=p.w||0,xp=g*100+w*300;
+m.innerHTML=`<div class="box"><div class="mh"><div class="av big" style="${frs(p)}">${avh(p)}</div><div><small>ПРОФІЛЬ ГРАВЦЯ</small><h2>${esc(p.n)}</h2><b style="color:var(--gd)">${p.u?'@'+esc(p.u):''}</b></div><button class="x" onclick="prof(null)">✕</button></div>
+<small class="mut">Рівень ${Math.floor(xp/1000)+1}</small><div class="xpb"><i style="width:${(xp%1000)/10}%"></i></div>
+<div class="st3"><div>🎮<b>${g}</b><small>ІГОР</small></div><div>🏆<b>${w}</b><small>ПЕРЕМОГ</small></div><div>📊<b>${g?Math.round(w*100/g):0}%</b><small>ВІДСОТОК</small></div></div>`
++(me?'':fr?'<div class="mi">✅ Ви друзі</div>':p.code?`<button class="y" style="width:100%" onclick="addF('${esc(p.code)}')">➕ Додати в друзі</button>`:'<div class="mi">У гравця стара версія гри</div>')+'</div>';m.style.display='grid'}
 function renderTab(){const x=$('px');
 if(tb==1){const fl=Object.entries(FL);x.innerHTML=`<div class="sec" style="margin-top:6px">Друзі</div><div class="pcard" style="display:block"><small class="mut">МІЙ КОД ДРУГА</small><div style="display:flex;align-items:center;gap:8px;margin:6px 0 10px"><b style="font-size:20px;letter-spacing:1px;flex:1">${myCode}</b><button class="n" onclick="copyCode()">Копіювати</button></div><button class="y" style="width:100%;padding:14px" onclick="inviteFriend()">📨 Запросити друга</button></div><div class="row"><input id="fcode" placeholder="Код друга MONO-XXXXXXXX" maxlength="13"><button onclick="addFriend(document.getElementById('fcode').value)">Додати</button></div><button class="n" style="width:100%;margin:8px 0" onclick="quickInvite()">🎲 Створити кімнату й запросити</button><div class="sec">Мої друзі · ${fl.length}</div>`+(fl.length?fl.map(([k,f])=>`<div class="rm"><div class="av">${avh(f)}</div><div><b>${esc(f.n)}</b><small class="mut">${esc(f.code||'')}</small></div></div>`).join(''):'<div class="wait">Поки немає друзів — надішли своє посилання</div>')}
 else if(tb==2||tb==3)x.innerHTML=itemsUI(tb==2);
@@ -309,10 +362,9 @@ let lastStk=0;$('stkb').innerHTML=STK.laugh;
 const stkOpen=()=>{const p=$('stkp');if(!p.innerHTML)p.innerHTML=Object.keys(STK).map(k=>`<i onclick="sendStk('${k}')">${STK[k]}</i>`).join('');p.style.display=p.style.display=='grid'?'none':'grid'};
 const sendStk=id=>{if(!G||!G.players[uid]||Date.now()-lastStk<700)return;lastStk=Date.now();$('stkp').style.display='none';mutate(G=>{L(G,'',uid,1,id)})};
 const buyItem=(id,p)=>{if(gm()<p)return toast('Не вистачає кристалів');setGem(gm()-p);ls('inv',JSON.stringify([...inv(),id]));toast('Куплено! Обери в інвентарі');tab(tb)};
-const equip=id=>{const[t,k]=id.split(':');ls(t=='d'?'dk':'fr',k);toast('Вибрано');tab(tb)};
 const quickInvite=async()=>{await create();tab(0);invite()};
 
-Object.assign(window,{stkOpen,sendStk,addFriend,copyCode,inviteFriend,hpOpen,hpClose,stOpen,stClose,tgSnd,endStats,setCat,quickInvite,buyItem,equip,openTrade,cancelDraft,tgl,adj,sendTrade,answer,cancelTrade,bid,tinfo,tileOp,roll,buy,pass,endT,jailPay,credit,repay,surr,say,startG,create,join,leave,invite,prof,tab});
+Object.assign(window,{openCase,closeCase,addF,lprof,rprof,stkOpen,sendStk,addFriend,copyCode,inviteFriend,hpOpen,hpClose,stOpen,stClose,tgSnd,endStats,setCat,quickInvite,buyItem,equip,openTrade,cancelDraft,tgl,adj,sendTrade,answer,cancelTrade,bid,tinfo,tileOp,roll,buy,pass,endT,jailPay,credit,repay,surr,say,startG,create,join,leave,invite,prof,tab});
 $('ci').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();say()}};
 onAuthStateChanged(auth,u=>{if(!u)return;uid=u.uid;set(ref(db,'monoCodes/'+myCode),{uid,n:myName,ph:myPh}).catch(()=>{});onValue(ref(db,'monoFriends/'+uid),s=>{FL=s.val()||{};if(tb==1)renderTab()},()=>{});onValue(query(ref(db,'monoRooms'),limitToLast(30)),s=>{ROOMS=Object.values(s.val()||{}).filter(r=>r&&r.status=='wait'&&r.order&&r.order.length<5&&r.players&&(!r.players[uid])).sort((a,b)=>b.ts-a.ts).slice(0,12);if(!G){const v=($('mode')||{}).value;renderLob();if(v&&$('mode'))$('mode').value=v}},()=>{$('rooms').textContent='Немає доступу до monoRooms — дозволь читання в правилах Firebase'});
 const sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'',fr=sp.startsWith('friend_');if(fr){addFriend(sp.slice(7));tab(1)}const q=new URLSearchParams(location.search).get('room')||(fr?'':sp)||ls('lr');if(q)join(q)});
