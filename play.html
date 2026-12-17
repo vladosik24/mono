@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07080c"><title>Монополія Україна</title><style>html,body{margin:0;background:#07080c;color:#e8d9a8;font:14px system-ui,sans-serif}body{display:grid;place-items:center;height:100vh}</style></head><body>Завантаження…
+<script>
+fetch('index.html?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+t=t.replace('</head>','<link rel="stylesheet" href="theme.css?v=2"></head>').replace(/<\/body>\s*<\/html>\s*$/,'<script src="iso.js?v=1"><\/script></body></html>');
+document.open();document.write(t);document.close()
+}).catch(()=>{document.body.textContent='Не вдалося завантажити index.html'});
+</script></body></html>
