@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#7fd3ff"><title>Монополія Україна</title><style>html,body{margin:0;background:#7fd3ff;color:#2b2350;font:16px system-ui,sans-serif}body{display:grid;place-items:center;height:100vh}</style></head><body>Завантаження…
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#c5ced8"><title>Монополія Україна</title><style>html,body{margin:0;background:#c5ced8;color:#26283a;font:16px system-ui,sans-serif}body{display:grid;place-items:center;height:100vh}</style></head><body>Завантаження…
 <script>
 const get=f=>fetch(f+'?v='+Date.now()).then(r=>{if(!r.ok)throw f;return r.text()});
-Promise.all([get('index.html'),get('rooms.js')]).then(([t,js])=>{
+Promise.all([get('index.html'),get('rooms.js'),get('fx.js')]).then(([t,rooms,fx])=>{
 const sub=(a,b)=>{if(!t.includes(a))throw a;t=t.replace(a,()=>b)};
 sub("query(ref(db,'monoRooms'),limitToLast(30)),s=>{","ref(db,'monoRooms'),s=>{ALL=s.val()||{};");
 sub("(!r.players[uid])","(!r.players[uid])&&live(r)");
 sub("G.order.push(uid);","G.order.push(uid);G.seen=G.seen||{};G.seen[uid]=now();");
-sub("onAuthStateChanged(auth,u=>",js+"\nonAuthStateChanged(auth,u=>");
+sub("onAuthStateChanged(auth,u=>",rooms+"\n"+fx+"\nonAuthStateChanged(auth,u=>");
 sub('</head>','<link rel="stylesheet" href="theme.css?v=3"></head>');
 t=t.replace(/<\/body>\s*<\/html>\s*$/,()=>'<script src="iso.js?v=2"><\/script></body></html>');
 document.open();document.write(t);document.close()
